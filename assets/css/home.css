@@ -1,0 +1,255 @@
+body.page-accueil {
+    overflow: hidden;
+}
+
+.hero {
+    height: calc(100vh - 76px);
+    min-height: 0;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    background: #f8f9fb;
+}
+
+.hero__grid {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+    padding: clamp(25px, 7vh, 70px) 0;
+}
+
+.hero__eyebrow {
+    margin: 0 0 14px;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(6rem, 8vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+}
+
+.hero h1 span {
+    color: var(--rouge);
+}
+
+.hero__role {
+    margin: 30px 0 28px;
+    color: var(--rouge);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero__intro {
+    max-width: 520px;
+    margin: 0;
+    color: var(--texte);
+    font-size: 1.25rem;
+    line-height: 1.65;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 46px;
+}
+
+.hero__actions .button {
+    min-width: 195px;
+    min-height: 64px;
+    font-size: 1.05rem;
+}
+
+.socials {
+    display: flex;
+    gap: 32px;
+    margin-top: 64px;
+}
+
+.socials a {
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.socials a:hover {
+    color: var(--rouge);
+    transform: translateY(-2px);
+}
+
+.socials svg {
+    width: 29px;
+    height: 29px;
+    fill: currentColor;
+}
+
+.hero__visual {
+    position: relative;
+    min-height: 460px;
+    display: grid;
+    place-items: center;
+}
+
+.shape {
+    position: absolute;
+}
+
+.shape--circle {
+    width: 160px;
+    height: 160px;
+    top: 15px;
+    right: 22px;
+    border-radius: 50%;
+    background: #f6e3e5;
+}
+
+.code-window {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 550px);
+    padding: 28px 34px 24px;
+    color: #ecf4ff;
+    background: var(--bleu-nuit);
+    border-radius: 11px;
+    box-shadow: 0 28px 55px rgba(16, 26, 41, 0.2);
+}
+
+.code-window__bar {
+    display: flex;
+    gap: 11px;
+    margin-bottom: 18px;
+}
+
+.code-window__bar span {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ff575f;
+}
+
+.code-window__bar span:nth-child(2) {
+    background: #ffc546;
+}
+
+.code-window__bar span:nth-child(3) {
+    background: #54ca78;
+}
+
+.code-window pre {
+    margin: 0;
+    overflow: auto;
+    font-family: Consolas, Monaco, monospace;
+}
+
+.code-window code {
+    display: block;
+    font-size: 0;
+}
+
+.code-window .line {
+    display: block;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    white-space: pre;
+}
+
+.code-window i {
+    display: inline-block;
+    width: 28px;
+    margin-right: 14px;
+    color: #a7bdd4;
+    font-style: normal;
+    text-align: right;
+}
+
+.code-window b {
+    color: #ff5261;
+    font-weight: 500;
+}
+
+.code-window em {
+    color: #6fc9ff;
+    font-style: normal;
+}
+
+.code-window strong {
+    color: #7dff58;
+    font-weight: 500;
+}
+
+@media (max-width: 960px) {
+    .hero__grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero__content {
+        max-width: 650px;
+    }
+
+    .hero__visual {
+        min-height: 430px;
+    }
+
+    .code-window {
+        width: min(90%, 600px);
+    }
+}
+
+@media (max-width: 760px) {
+    body.page-accueil {
+        overflow: auto;
+    }
+
+    .hero {
+        height: auto;
+        min-height: auto;
+    }
+
+    .hero__grid {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(4.7rem, 24vw, 6.5rem);
+    }
+
+    .hero__visual {
+        min-height: 350px;
+    }
+
+    .code-window {
+        width: 100%;
+        padding: 24px 19px;
+    }
+
+    .code-window .line {
+        font-size: 0.84rem;
+    }
+
+    .code-window i {
+        width: 22px;
+        margin-right: 10px;
+    }
+
+    .shape--circle {
+        width: 110px;
+        height: 110px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero__actions .button {
+        width: 100%;
+    }
+
+    .socials {
+        justify-content: center;
+    }
+}

@@ -1,0 +1,53 @@
+.skills {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 100px;
+}
+
+.skills__intro > p:last-child {
+    color: var(--texte);
+}
+
+.skills__groups article {
+    display: grid;
+    grid-template-columns: 54px 170px 1fr;
+    gap: 20px;
+    align-items: baseline;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.skills__groups article:first-child {
+    padding-top: 4px;
+}
+
+.skills__groups span {
+    color: var(--rouge);
+}
+
+.skills__groups h3,
+.skills__groups p {
+    margin: 0;
+}
+
+.skills__groups p {
+    color: var(--texte);
+}
+
+@media (max-width: 960px) {
+    .skills {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+}
+
+@media (max-width: 760px) {
+    .skills__groups article {
+        grid-template-columns: 38px 1fr;
+        gap: 10px;
+    }
+
+    .skills__groups article p {
+        grid-column: 2;
+    }
+}

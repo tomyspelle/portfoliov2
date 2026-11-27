@@ -1,0 +1,35 @@
+.watch,
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+}
+
+.watch > div:last-child {
+    color: #bac5d4;
+    font-size: 1.08rem;
+}
+
+.section--dark .tag-list span {
+    color: #dfe7f2;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.about__text {
+    max-width: 580px;
+    color: var(--texte);
+    font-size: 1.08rem;
+}
+
+.about__text p:first-child {
+    margin-top: 2px;
+}
+
+@media (max-width: 960px) {
+    .watch,
+    .about {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+}
