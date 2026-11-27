@@ -36,8 +36,8 @@ $resume = $nombreProjets . ' projets, ' . $nombreTechnologies . ' technologies, 
                 <p class="section-kicker">Portfolio</p>
                 <h1>Mes <span>projets.</span></h1>
                 <p class="projects-hero__intro">
-                    Une sélection de réalisations scolaires et personnelles. Chaque projet se lit en un coup d’œil :
-                    le contexte, la stack utilisée et ce que j’ai concrètement construit.
+                    Découvrez les projets que j’ai réalisés en cours, en stage ou pour m’entraîner,
+                    ainsi que les technologies utilisées pour chacun.
                 </p>
                 <div class="projects-hero__actions">
                     <a class="button button--primary" href="#realisations">Voir les réalisations</a>
@@ -101,3 +101,11 @@ $resume = $nombreProjets . ' projets, ' . $nombreTechnologies . ' technologies, 
         </div>
     </section>
 </main>
+
+<dialog class="image-lightbox" id="image-lightbox" aria-label="Aperçu agrandi">
+    <div class="image-lightbox__content">
+        <button class="image-lightbox__close" type="button" data-lightbox-close>Fermer</button>
+        <img class="image-lightbox__image" src="" alt="" data-lightbox-preview>
+        <p class="image-lightbox__caption" data-lightbox-caption></p>
+    </div>
+</dialog>

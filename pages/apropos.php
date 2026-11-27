@@ -60,7 +60,7 @@ require dirname(__DIR__) . '/components/header.php';
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"></path>
                     </svg>
-                    <strong>5+</strong>
+                    <strong>6+</strong>
                     <span>Projets réalisés</span>
                     <span>(scolaires et personnels)</span>
                 </div>
@@ -164,15 +164,16 @@ require dirname(__DIR__) . '/components/header.php';
                                 <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path>
                             </svg>
                         </span>
-                        <h2>Mes qualités</h2>
+                        <h2>Projets</h2>
                     </div>
 
                     <div class="quality-list">
-                        <span>✓ Autonome</span>
-                        <span>✓ Curieux</span>
-                        <span>✓ Rigoureux</span>
-                        <span>✓ Organisé</span>
-                        <span>✓ Persévérant</span>
+                        <span>Site vitrine</span>
+                        <span>Application mobile</span>
+                        <span>Application web</span>
+                        <span>Application de bureau</span>
+                        <span>Tableau de bord</span>
+                        <span>Statistiques</span>
                     </div>
                 </article>
 

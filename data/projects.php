@@ -8,38 +8,135 @@ $projets = [
         'type' => 'Projet de stage',
         'description' => 'Une application permettant d’organiser des tâches et de suivre leur avancement.',
         'technologies' => ['PHP', 'MySQL', 'CSS'],
-        'couleur' => 'red',
+        'couleur' => 'sky',
+        'image' => 'assets/screens/taskflow/taskflow.png',
+        'image_style' => 'logo',
         'points' => [
             'Organisation des tâches dans une interface centralisée',
             'Suivi de l’avancement du travail',
             'Projet réalisé pendant mon stage',
         ],
+        'screens' => [
+            [
+                'src' => 'assets/screens/taskflow/accueil.png',
+                'alt' => 'Page d’accueil de TaskFlow',
+            ],
+            [
+                'src' => 'assets/screens/taskflow/taches.png',
+                'alt' => 'Tableau de gestion des tâches de TaskFlow',
+            ],
+        ],
     ],
     [
         'titre' => 'Site de restaurant',
         'nom_court' => 'JCook',
-        'type' => 'Projet scolaire',
+        'type' => 'Exercice scolaire',
         'description' => 'Un site pour un restaurant fictif avec carte, réservations, horaires d’ouverture et espace d’administration.',
-        'technologies' => ['PHP', 'MySQL', 'CSS'],
+        'technologies' => ['PHP', 'MariaDB', 'CSS', 'XAMPP'],
         'couleur' => 'yellow',
+        'image' => 'assets/screens/jcook/jcook.svg',
+        'image_style' => 'logo',
         'vedette' => true,
         'points' => [
             'Consultation de la carte et des horaires des restaurants',
             'Gestion des réservations et des comptes utilisateurs',
             'Espace administrateur avec CRUD des articles, catégories et restaurants',
         ],
+        'screen_groups' => [
+            [
+                'title' => 'Côté visiteur',
+                'screens' => [
+                    [
+                        'src' => 'assets/screens/jcook/accueil.png',
+                        'alt' => 'Page d’accueil du site JCook',
+                    ],
+                    [
+                        'src' => 'assets/screens/jcook/carte.png',
+                        'alt' => 'Consultation de la carte du restaurant JCook',
+                    ],
+                    [
+                        'src' => 'assets/screens/jcook/demande-reservation.png',
+                        'alt' => 'Demande et suivi d’une réservation dans JCook',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Administration',
+                'screens' => [
+                    [
+                        'src' => 'assets/screens/jcook/gestion-reservation.png',
+                        'alt' => 'Gestion administrative des réservations dans JCook',
+                    ],
+                    [
+                        'src' => 'assets/screens/jcook/gestion-categorie.png',
+                        'alt' => 'Liste des catégories administrables dans JCook',
+                    ],
+                    [
+                        'src' => 'assets/screens/jcook/gestion-categorie2.png',
+                        'alt' => 'Modification d’une catégorie dans JCook',
+                    ],
+                ],
+            ],
+        ],
     ],
     [
         'titre' => 'Interface inspirée de X',
         'nom_court' => 'X Flutter',
-        'type' => 'Exercice personnel',
+        'type' => 'Exercice scolaire',
         'description' => 'Une reproduction de l’interface de X réalisée avec Flutter uniquement pour m’entraîner.',
         'technologies' => ['Flutter', 'Dart'],
-        'couleur' => 'blue',
+        'couleur' => 'mono',
+        'image_style' => 'x-clone',
         'points' => [
-            'Reproduction visuelle réalisée comme exercice personnel',
+            'Reproduction visuelle réalisée comme exercice scolaire',
             'Découverte et pratique de Flutter et du langage Dart',
             'Projet sans objectif de copie commerciale',
+        ],
+        'screens_layout' => 'side-by-side',
+        'screens' => [
+            [
+                'src' => 'assets/screens/x-flutter/accueil.png',
+                'alt' => 'Fil d’actualité du projet X Flutter en thème sombre',
+                'portrait' => true,
+            ],
+            [
+                'src' => 'assets/screens/x-flutter/accueil-light.png',
+                'alt' => 'Fil d’actualité du projet X Flutter en thème clair',
+                'portrait' => true,
+            ],
+        ],
+    ],
+    [
+        'titre' => 'Flouflix',
+        'nom_court' => 'Flouflix',
+        'type' => 'Projet personnel',
+        'description' => 'Une application inspirée de Netflix, réalisée pour m’entraîner avec React et JavaScript en utilisant l’API TMDB.',
+        'technologies' => ['React', 'JavaScript', 'API TMDB'],
+        'couleur' => 'red',
+        'image' => 'assets/screens/flouflix/flouflix.png',
+        'image_style' => 'logo-dark',
+        'points' => [
+            'Recherche de films à partir des données de l’API TMDB',
+            'Consultation des films par genre et affichage de leurs détails',
+            'Projet réalisé pour pratiquer React, JavaScript et les appels à une API',
+        ],
+        'screens' => [
+            [
+                'src' => 'assets/screens/flouflix/accueil.png',
+                'alt' => 'Page d’accueil et recherche de films de Flouflix',
+            ],
+            [
+                'src' => 'assets/screens/flouflix/film.png',
+                'alt' => 'Liste des films dans Flouflix',
+            ],
+            [
+                'src' => 'assets/screens/flouflix/filmdetail.png',
+                'alt' => 'Page de détails d’un film dans Flouflix',
+            ],
+            [
+                'src' => 'assets/screens/flouflix/genre.png',
+                'alt' => 'Sélection des films par genre dans Flouflix',
+            ],
         ],
     ],
     [
@@ -49,22 +146,108 @@ $projets = [
         'description' => 'Une application Java et JavaFX consacrée à la gestion de frais, réalisée dans le cadre de l’AP2.',
         'technologies' => ['Java', 'JavaFX', 'MariaDB'],
         'couleur' => 'green',
+        'image' => 'assets/screens/ap2/logo.png',
+        'image_style' => 'logo-dark',
         'points' => [
-            'Application de bureau développée avec JavaFX',
-            'Gestion de frais dans le cadre de l’AP2',
-            'Travail réalisé pendant la formation BTS SIO',
+            'Saisie et consultation des fiches de frais par les visiteurs',
+            'Traitement, modification et validation des fiches par les comptables',
+            'Suivi des différents états et export des fiches au format PDF',
+        ],
+        'screen_groups' => [
+            [
+                'title' => 'Vue visiteur',
+                'screens' => [
+                    [
+                        'src' => 'assets/screens/ap2/vue-visiteur.png',
+                        'alt' => 'Saisie d’une fiche de frais par un visiteur',
+                    ],
+                    [
+                        'src' => 'assets/screens/ap2/fiches-visiteur.png',
+                        'alt' => 'Consultation des fiches de frais par un visiteur',
+                    ],
+                    [
+                        'type' => 'pdf',
+                        'src' => 'assets/screens/ap2/fiche-frais-NRD-000-01-11-2026.pdf',
+                        'alt' => 'Fiche de frais exportée au format PDF',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Vue comptable',
+                'screens' => [
+                    [
+                        'src' => 'assets/screens/ap2/vue-comptable.png',
+                        'alt' => 'Liste des fiches de frais à traiter par un comptable',
+                    ],
+                    [
+                        'src' => 'assets/screens/ap2/modif-comptable.png',
+                        'alt' => 'Modification et validation d’une fiche de frais par un comptable',
+                    ],
+                ],
+            ],
         ],
     ],
     [
         'titre' => 'All4Sport',
         'nom_court' => 'All4Sport',
         'type' => 'Projet scolaire AP3',
-        'description' => 'Un projet scolaire réalisé en équipe dans le cadre de l’AP3 autour de la plateforme All4Sport.',
+        'description' => 'Une plateforme e-commerce consacrée aux articles de sport, réalisée en équipe dans le cadre de l’AP3.',
         'technologies' => ['Symfony', 'React', 'MySQL'],
-        'couleur' => 'red',
+        'couleur' => 'orange',
+        'image' => 'assets/screens/ap3/all4sport-logo.png',
+        'image_style' => 'logo-dark-crop',
         'points' => [
-            'Projet réalisé en équipe dans le cadre de l’AP3',
-            'Participation au développement de la plateforme All4Sport',
+            'Catalogue de produits avec navigation et filtres par sport',
+            'Gestion du compte utilisateur et du panier',
+            'Espace d’administration pour créer et modifier les produits',
+        ],
+        'screen_groups' => [
+            [
+                'title' => 'Boutique',
+                'screens' => [
+                    [
+                        'src' => 'assets/screens/ap3/accueil.png',
+                        'alt' => 'Page d’accueil de la boutique All4Sport',
+                    ],
+                    [
+                        'src' => 'assets/screens/ap3/accueil2.png',
+                        'alt' => 'Univers et marques proposés sur All4Sport',
+                    ],
+                    [
+                        'src' => 'assets/screens/ap3/accueil3.png',
+                        'alt' => 'Produits mis en avant sur la page d’accueil All4Sport',
+                    ],
+                    [
+                        'src' => 'assets/screens/ap3/tous-les-sports.png',
+                        'alt' => 'Liste des sports disponibles sur All4Sport',
+                    ],
+                    [
+                        'src' => 'assets/screens/ap3/football.png',
+                        'alt' => 'Catalogue de produits de football avec filtres',
+                    ],
+                    [
+                        'src' => 'assets/screens/ap3/compte.png',
+                        'alt' => 'Page de connexion et de création de compte All4Sport',
+                    ],
+                    [
+                        'src' => 'assets/screens/ap3/panier.png',
+                        'alt' => 'Panier d’achat de la boutique All4Sport',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Administration',
+                'screens' => [
+                    [
+                        'src' => 'assets/screens/ap3/gestion-produits.png',
+                        'alt' => 'Gestion du catalogue de produits All4Sport',
+                    ],
+                    [
+                        'src' => 'assets/screens/ap3/creation-produits.png',
+                        'alt' => 'Formulaire de création d’un produit All4Sport',
+                    ],
+                ],
+            ],
         ],
     ],
 ];
