@@ -3,39 +3,249 @@ const explorateurCompetences = document.querySelector('[data-skill-explorer]');
 if (explorateurCompetences) {
     const options = Array.from(explorateurCompetences.querySelectorAll('[data-skill-option]'));
     const scenes = Array.from(explorateurCompetences.querySelectorAll('[data-skill-scene]'));
+    const zoneScene = explorateurCompetences.querySelector('.skill-explorer__stage');
+    const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function afficherCompetence(index) {
+    const DUREE_REVEAL = 780;
+    const DUREE_ACCORDEON = 420;
+    const DELAI_SURVOL = 90;
+
+    let indexActuel = options.findIndex(function (option) {
+        return option.classList.contains('is-active');
+    });
+    let couche = scenes.length;
+    let dernierReveal = null;
+
+    if (indexActuel < 0) {
+        indexActuel = 0;
+    }
+
+    function limiter(valeur, min, max) {
+        return Math.max(min, Math.min(valeur, max));
+    }
+
+    /* Découpe le mot du titre en lettres pour les faire monter une par une. */
+    function decouperTitre(carte) {
+        const titre = carte.querySelector('.skill-scene__title strong');
+
+        if (!titre || titre.dataset.decoupe) {
+            return;
+        }
+
+        const texte = titre.textContent.trim();
+        const lecteur = document.createElement('span');
+
+        titre.dataset.decoupe = 'true';
+        titre.textContent = '';
+
+        lecteur.className = 'skill-scene__sr';
+        lecteur.textContent = texte;
+        titre.append(lecteur);
+
+        Array.from(texte).forEach(function (lettre, position) {
+            const element = document.createElement('span');
+
+            element.className = 'skill-scene__letter';
+            element.setAttribute('aria-hidden', 'true');
+            element.style.setProperty('--i', position);
+            element.textContent = lettre === ' ' ? ' ' : lettre;
+            titre.append(element);
+        });
+    }
+
+    /* Mesure chaque trait du dessin pour pouvoir l'animer comme s'il était tracé. */
+    function preparerDessin(carte) {
+        carte.querySelectorAll('.skill-scene__art > *').forEach(function (forme, position) {
+            forme.style.setProperty('--d', position);
+
+            if (typeof forme.getTotalLength !== 'function') {
+                return;
+            }
+
+            try {
+                forme.style.setProperty('--len', Math.ceil(forme.getTotalLength()) + 2);
+            } catch (erreur) {
+                // Sans mesure, le trait reste simplement affiché sans animation de tracé.
+            }
+        });
+    }
+
+    /* Point de départ du cercle : le centre du bouton cliqué, ramené dans la scène. */
+    function calculerOrigine(declencheur) {
+        const zone = zoneScene.getBoundingClientRect();
+
+        if (!declencheur) {
+            return { x: zone.width / 2, y: zone.height / 2 };
+        }
+
+        const bouton = declencheur.getBoundingClientRect();
+
+        return {
+            x: limiter(bouton.left + bouton.width / 2 - zone.left, 0, zone.width),
+            y: limiter(bouton.top + bouton.height / 2 - zone.top, 0, zone.height),
+        };
+    }
+
+    function ouvrirContenu(contenu) {
+        contenu.getAnimations().forEach(function (animation) {
+            animation.cancel();
+        });
+
+        const depart = contenu.hidden ? 0 : contenu.offsetHeight;
+
+        contenu.hidden = false;
+
+        if (mouvementReduit.matches) {
+            return;
+        }
+
+        const arrivee = contenu.scrollHeight;
+
+        contenu.animate(
+            [{ height: depart + 'px' }, { height: arrivee + 'px' }],
+            { duration: DUREE_ACCORDEON, easing: 'cubic-bezier(0.2, 0.75, 0.2, 1)' }
+        );
+    }
+
+    function fermerContenu(contenu) {
+        contenu.getAnimations().forEach(function (animation) {
+            animation.cancel();
+        });
+
+        if (contenu.hidden) {
+            return;
+        }
+
+        if (mouvementReduit.matches) {
+            contenu.hidden = true;
+            return;
+        }
+
+        const animation = contenu.animate(
+            [{ height: contenu.offsetHeight + 'px' }, { height: '0px' }],
+            { duration: DUREE_ACCORDEON, easing: 'cubic-bezier(0.2, 0.75, 0.2, 1)' }
+        );
+
+        animation.finished.then(function () {
+            const option = contenu.closest('[data-skill-option]');
+
+            if (option && !option.classList.contains('is-active')) {
+                contenu.hidden = true;
+            }
+        }).catch(function () {
+            // Animation interrompue par une nouvelle sélection : rien à faire.
+        });
+    }
+
+    function masquerScenesInactives() {
+        scenes.forEach(function (carte, position) {
+            if (position !== indexActuel) {
+                carte.hidden = true;
+                carte.classList.remove('is-active');
+            }
+        });
+    }
+
+    function afficherCompetence(index, declencheur) {
+        const nouvelIndex = limiter(index, 0, options.length - 1);
+
+        if (nouvelIndex === indexActuel) {
+            return;
+        }
+
+        const origine = calculerOrigine(declencheur);
+        const precedent = indexActuel;
+
+        indexActuel = nouvelIndex;
+        explorateurCompetences.dataset.active = String(indexActuel);
+
         options.forEach(function (option, position) {
-            const estActive = position === index;
+            const estActive = position === indexActuel;
             const bouton = option.querySelector('button');
             const contenu = option.querySelector('.skill-option__content');
 
             option.classList.toggle('is-active', estActive);
             bouton?.setAttribute('aria-expanded', String(estActive));
 
-            if (contenu) {
-                contenu.hidden = !estActive;
+            if (contenu && (estActive || position === precedent)) {
+                if (estActive) {
+                    ouvrirContenu(contenu);
+                } else {
+                    fermerContenu(contenu);
+                }
             }
         });
 
-        scenes.forEach(function (scene, position) {
-            const estActive = position === index;
-            scene.hidden = !estActive;
-            scene.classList.toggle('is-active', estActive);
+        const nouvelle = scenes[indexActuel];
+
+        scenes.forEach(function (carte, position) {
+            carte.setAttribute('aria-hidden', String(position !== indexActuel));
+
+            if (position !== indexActuel) {
+                carte.classList.remove('is-active');
+            }
+        });
+
+        // La nouvelle couleur passe au-dessus des précédentes, qui restent visibles dessous.
+        couche += 1;
+        nouvelle.hidden = false;
+        nouvelle.style.zIndex = String(couche);
+        preparerDessin(nouvelle);
+        nouvelle.classList.remove('is-active');
+        void nouvelle.offsetWidth;
+        nouvelle.classList.add('is-active');
+
+        if (mouvementReduit.matches || typeof nouvelle.animate !== 'function') {
+            masquerScenesInactives();
+            return;
+        }
+
+        const reveal = nouvelle.animate(
+            [
+                { clipPath: 'circle(0px at ' + origine.x + 'px ' + origine.y + 'px)' },
+                { clipPath: 'circle(150% at ' + origine.x + 'px ' + origine.y + 'px)' },
+            ],
+            { duration: DUREE_REVEAL, easing: 'cubic-bezier(0.65, 0, 0.2, 1)' }
+        );
+
+        dernierReveal = reveal;
+
+        reveal.finished.then(function () {
+            if (dernierReveal === reveal) {
+                masquerScenesInactives();
+            }
+        }).catch(function () {
+            // Animation annulée : la sélection suivante s'occupe du nettoyage.
         });
     }
 
+    scenes.forEach(decouperTitre);
+    preparerDessin(scenes[indexActuel]);
+    explorateurCompetences.dataset.active = String(indexActuel);
+
     options.forEach(function (option, index) {
         const bouton = option.querySelector('button');
+        let minuterie = null;
 
         bouton?.addEventListener('click', function () {
-            afficherCompetence(index);
+            clearTimeout(minuterie);
+            afficherCompetence(index, bouton);
         });
 
+        // Au survol : petit délai pour ne pas déclencher les cercles en traversant la liste.
         option.addEventListener('pointerenter', function (event) {
-            if (event.pointerType !== 'touch') {
-                afficherCompetence(index);
+            if (event.pointerType === 'touch') {
+                return;
             }
+
+            clearTimeout(minuterie);
+            minuterie = setTimeout(function () {
+                afficherCompetence(index, bouton);
+            }, DELAI_SURVOL);
+        });
+
+        option.addEventListener('pointerleave', function () {
+            clearTimeout(minuterie);
         });
     });
 }
