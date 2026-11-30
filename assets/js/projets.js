@@ -1,44 +1,41 @@
-const vueCarrousel = document.querySelector('.projects-carousel__viewport');
-const cartesProjet = Array.from(document.querySelectorAll('.projects-carousel .project-card'));
-const boutonPrecedent = document.querySelector('.carousel-button--previous');
-const boutonSuivant = document.querySelector('.carousel-button--next');
-const compteurCarrousel = document.querySelector('.carousel-status');
+const accordeonProjets = document.querySelector('[data-projects-accordion]');
+const cartesProjet = Array.from(document.querySelectorAll('[data-project-panel]'));
 
-function largeurDuDeplacement() {
-    if (cartesProjet.length < 2) {
-        return vueCarrousel.clientWidth;
-    }
-
-    return cartesProjet[1].offsetLeft - cartesProjet[0].offsetLeft;
+function activerProjet(carteActive) {
+    cartesProjet.forEach(function (carte) {
+        const estActive = carte === carteActive;
+        carte.classList.toggle('is-active', estActive);
+        carte.setAttribute('aria-expanded', String(estActive));
+    });
 }
 
-function mettreAJourCarrousel() {
-    const positionMaximum = vueCarrousel.scrollWidth - vueCarrousel.clientWidth;
-    const numeroActuel = Math.round(vueCarrousel.scrollLeft / largeurDuDeplacement()) + 1;
+if (accordeonProjets && cartesProjet.length > 0) {
+    cartesProjet.forEach(function (carte) {
+        carte.addEventListener('pointerenter', function (event) {
+            if (event.pointerType !== 'touch') {
+                activerProjet(carte);
+            }
+        });
 
-    boutonPrecedent.disabled = vueCarrousel.scrollLeft <= 5;
-    boutonSuivant.disabled = vueCarrousel.scrollLeft >= positionMaximum - 5;
-    compteurCarrousel.textContent = `${Math.min(numeroActuel, cartesProjet.length)} / ${cartesProjet.length}`;
-}
+        carte.addEventListener('focusin', function () {
+            activerProjet(carte);
+        });
 
-if (vueCarrousel && cartesProjet.length > 0 && boutonPrecedent && boutonSuivant) {
-    boutonPrecedent.addEventListener('click', function () {
-        vueCarrousel.scrollBy({
-            left: -largeurDuDeplacement(),
-            behavior: 'smooth'
+        carte.addEventListener('click', function (event) {
+            if (!event.target.closest('button, a')) {
+                activerProjet(carte);
+            }
+        });
+
+        carte.addEventListener('keydown', function (event) {
+            if (event.target !== carte || (event.key !== 'Enter' && event.key !== ' ')) {
+                return;
+            }
+
+            event.preventDefault();
+            activerProjet(carte);
         });
     });
-
-    boutonSuivant.addEventListener('click', function () {
-        vueCarrousel.scrollBy({
-            left: largeurDuDeplacement(),
-            behavior: 'smooth'
-        });
-    });
-
-    vueCarrousel.addEventListener('scroll', mettreAJourCarrousel, { passive: true });
-    window.addEventListener('resize', mettreAJourCarrousel);
-    mettreAJourCarrousel();
 }
 
 document.querySelectorAll('[data-dialog-open]').forEach(function (bouton) {
@@ -90,7 +87,38 @@ const visionneuse = document.getElementById('image-lightbox');
 const imageAgrandie = visionneuse?.querySelector('[data-lightbox-preview]');
 const legendeImage = visionneuse?.querySelector('[data-lightbox-caption]');
 const boutonFermerImage = visionneuse?.querySelector('[data-lightbox-close]');
+const boutonImagePrecedente = visionneuse?.querySelector('[data-lightbox-previous]');
+const boutonImageSuivante = visionneuse?.querySelector('[data-lightbox-next]');
+const compteurImages = visionneuse?.querySelector('[data-lightbox-counter]');
 let ficheProjetAvantZoom = null;
+let boutonImageAvantZoom = null;
+let imagesDuProjet = [];
+let positionImage = 0;
+
+function afficherImageAgrandie(position) {
+    if (!imageAgrandie || !legendeImage || imagesDuProjet.length === 0) {
+        return;
+    }
+
+    positionImage = (position + imagesDuProjet.length) % imagesDuProjet.length;
+    const nouvelleImage = imagesDuProjet[positionImage];
+
+    imageAgrandie.src = nouvelleImage.dataset.imageSrc;
+    imageAgrandie.alt = nouvelleImage.dataset.imageAlt;
+    legendeImage.textContent = nouvelleImage.dataset.imageAlt;
+
+    if (compteurImages) {
+        compteurImages.textContent = `${positionImage + 1} / ${imagesDuProjet.length}`;
+    }
+
+    const plusieursImages = imagesDuProjet.length > 1;
+    boutonImagePrecedente?.toggleAttribute('hidden', !plusieursImages);
+    boutonImageSuivante?.toggleAttribute('hidden', !plusieursImages);
+}
+
+function changerImage(sens) {
+    afficherImageAgrandie(positionImage + sens);
+}
 
 document.querySelectorAll('[data-lightbox-image]').forEach(function (bouton) {
     bouton.addEventListener('click', function () {
@@ -98,11 +126,13 @@ document.querySelectorAll('[data-lightbox-image]').forEach(function (bouton) {
             return;
         }
 
-        imageAgrandie.src = bouton.dataset.imageSrc;
-        imageAgrandie.alt = bouton.dataset.imageAlt;
-        legendeImage.textContent = bouton.dataset.imageAlt;
-
         ficheProjetAvantZoom = bouton.closest('.project-modal');
+        boutonImageAvantZoom = bouton;
+        imagesDuProjet = ficheProjetAvantZoom
+            ? Array.from(ficheProjetAvantZoom.querySelectorAll('[data-lightbox-image]'))
+            : [bouton];
+
+        afficherImageAgrandie(imagesDuProjet.indexOf(bouton));
 
         if (ficheProjetAvantZoom?.open) {
             ficheProjetAvantZoom.close();
@@ -112,6 +142,14 @@ document.querySelectorAll('[data-lightbox-image]').forEach(function (bouton) {
             visionneuse.showModal();
         }, 0);
     });
+});
+
+boutonImagePrecedente?.addEventListener('click', function () {
+    changerImage(-1);
+});
+
+boutonImageSuivante?.addEventListener('click', function () {
+    changerImage(1);
 });
 
 boutonFermerImage?.addEventListener('click', function () {
@@ -124,14 +162,36 @@ visionneuse?.addEventListener('click', function (event) {
     }
 });
 
+document.addEventListener('keydown', function (event) {
+    if (!visionneuse?.open) {
+        return;
+    }
+
+    if (event.key === 'ArrowLeft') {
+        changerImage(-1);
+    }
+
+    if (event.key === 'ArrowRight') {
+        changerImage(1);
+    }
+});
+
 visionneuse?.addEventListener('close', function () {
     imageAgrandie.removeAttribute('src');
     imageAgrandie.alt = '';
     legendeImage.textContent = '';
+    compteurImages.textContent = '';
 
     if (ficheProjetAvantZoom && !ficheProjetAvantZoom.open) {
         ficheProjetAvantZoom.showModal();
+
+        window.setTimeout(function () {
+            boutonImageAvantZoom?.focus();
+        }, 0);
     }
 
     ficheProjetAvantZoom = null;
+    boutonImageAvantZoom = null;
+    imagesDuProjet = [];
+    positionImage = 0;
 });

@@ -41,10 +41,47 @@ $annee = $projet['annee'] ?? '';
 $screens = $projet['screens'] ?? [];
 $screensLayout = $projet['screens_layout'] ?? '';
 $screenGroups = $projet['screen_groups'] ?? [];
+$coverScreen = null;
+
+foreach ($screens as $screen) {
+    if (($screen['type'] ?? '') !== 'pdf') {
+        $coverScreen = $screen;
+        break;
+    }
+}
+
+if ($coverScreen === null) {
+    foreach ($screenGroups as $group) {
+        foreach ($group['screens'] ?? [] as $screen) {
+            if (($screen['type'] ?? '') !== 'pdf') {
+                $coverScreen = $screen;
+                break 2;
+            }
+        }
+    }
+}
 ?>
 
-<article class="project-card" aria-labelledby="projet-<?= $numero ?>">
+<article
+    class="project-card<?= $position === 0 ? ' is-active' : '' ?>"
+    aria-labelledby="projet-<?= $numero ?>"
+    aria-expanded="<?= $position === 0 ? 'true' : 'false' ?>"
+    data-project-panel
+    tabindex="0"
+    style="--i: <?= $position ?>"
+>
     <div class="project-card__visual project-card__visual--<?= $couleur ?>">
+        <?php if ($coverScreen !== null): ?>
+            <img
+                class="project-card__cover"
+                src="<?= echapperProjet(($cheminRacine ?? '') . $coverScreen['src']) ?>"
+                alt=""
+                loading="<?= $position === 0 ? 'eager' : 'lazy' ?>"
+            >
+        <?php endif; ?>
+
+        <div class="project-card__shade" aria-hidden="true"></div>
+
         <?php if ($imageStyle === 'x-clone'): ?>
             <div class="project-x-clone" role="img" aria-label="Logo X Clone">
                 <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
@@ -85,6 +122,11 @@ $screenGroups = $projet['screen_groups'] ?? [];
                 <?php endif; ?>
             </div>
         <?php endif; ?>
+
+        <div class="project-card__compact-title" aria-hidden="true">
+            <span><?= $numero ?></span>
+            <strong><?= echapperProjet($projet['nom_court']) ?></strong>
+        </div>
     </div>
 
     <div class="project-card__body">
