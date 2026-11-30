@@ -3,6 +3,7 @@ $titrePage = 'Compétences';
 $pageActive = 'competences';
 $cheminRacine = '../';
 $fichierCss = 'competences.css';
+$fichierJs = 'competences.js';
 
 $groupesTechnologies = [
     [
@@ -57,110 +58,106 @@ require dirname(__DIR__) . '/components/header.php';
                 </div>
             </div>
 
-            <aside class="skills-board" aria-label="Vue d’ensemble de mes compétences">
-                <div class="skills-board__header">
-                    <span>Mon environnement de travail</span>
-                    <strong>En évolution constante</strong>
+            <div class="skill-explorer" data-skill-explorer>
+                <div class="skill-explorer__stage" aria-live="polite">
+                    <article class="skill-scene skill-scene--web is-active" data-skill-scene="0">
+                        <span class="skill-scene__number">01</span>
+                        <div class="skill-scene__title"><small>Web</small><strong>Construire</strong></div>
+                        <svg class="skill-scene__art" viewBox="0 0 520 420" aria-hidden="true">
+                            <rect class="scene-fill" x="70" y="70" width="380" height="250" rx="20"/>
+                            <path d="M70 118h380M108 95h1M134 95h1M160 95h1M145 174l-50 36 50 36M375 174l50 36-50 36M295 160l-70 105"/>
+                            <path class="scene-accent" d="M190 350h140M260 320v30"/>
+                        </svg>
+                        <p>Des interfaces web complètes, responsives et reliées à leurs données.</p>
+                    </article>
+
+                    <article class="skill-scene skill-scene--data" data-skill-scene="1" hidden>
+                        <span class="skill-scene__number">02</span>
+                        <div class="skill-scene__title"><small>Données</small><strong>Structurer</strong></div>
+                        <svg class="skill-scene__art" viewBox="0 0 520 420" aria-hidden="true">
+                            <ellipse class="scene-fill" cx="260" cy="105" rx="150" ry="58"/>
+                            <path d="M110 105v190c0 32 67 58 150 58s150-26 150-58V105M110 198c0 32 67 58 150 58s150-26 150-58M110 292c0 32 67 58 150 58s150-26 150-58"/>
+                            <circle class="scene-accent" cx="355" cy="285" r="14"/>
+                        </svg>
+                        <p>Des bases solides et des API bien intégrées aux applications.</p>
+                    </article>
+
+                    <article class="skill-scene skill-scene--desktop" data-skill-scene="2" hidden>
+                        <span class="skill-scene__number">03</span>
+                        <div class="skill-scene__title"><small>Logiciel</small><strong>Organiser</strong></div>
+                        <svg class="skill-scene__art" viewBox="0 0 520 420" aria-hidden="true">
+                            <rect class="scene-fill" x="75" y="62" width="370" height="260" rx="20"/>
+                            <path d="M75 118h370M128 92h1M155 92h1M182 92h1M130 165h105v110H130zM270 165h120M270 210h120M270 255h82M185 322v42M120 364h130"/>
+                            <path class="scene-accent" d="M150 205h66M150 232h42"/>
+                        </svg>
+                        <p>Des logiciels métier pensés pour des rôles et des usages concrets.</p>
+                    </article>
+
+                    <article class="skill-scene skill-scene--mobile" data-skill-scene="3" hidden>
+                        <span class="skill-scene__number">04</span>
+                        <div class="skill-scene__title"><small>Mobile</small><strong>Adapter</strong></div>
+                        <svg class="skill-scene__art" viewBox="0 0 520 420" aria-hidden="true">
+                            <rect class="scene-fill" x="155" y="35" width="210" height="350" rx="36"/>
+                            <path d="M220 68h80M230 347h60M195 125h130M195 165h78M195 218h130M195 258h105"/>
+                            <circle class="scene-accent" cx="320" cy="164" r="30"/>
+                        </svg>
+                        <p>Des interfaces mobiles cohérentes sur plusieurs tailles et thèmes.</p>
+                    </article>
                 </div>
 
-                <div class="skills-board__layer">
-                    <p>Interface</p>
-                    <div><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span></div>
+                <div class="skill-explorer__options">
+                    <article class="skill-option is-active" data-skill-option="0">
+                        <button type="button" aria-expanded="true">
+                            <span>01 / Web</span>
+                            <strong>Applications et sites web</strong>
+                            <i aria-hidden="true"></i>
+                        </button>
+                        <div class="skill-option__content">
+                            <p>Créer des interfaces responsives, connecter une base de données et développer les fonctionnalités côté serveur.</p>
+                            <ul><li>Responsive</li><li>CRUD</li><li>MVC</li><li>Authentification</li></ul>
+                            <small>JCook · TaskFlow · Flouflix · AP3 All4Sport</small>
+                        </div>
+                    </article>
+
+                    <article class="skill-option" data-skill-option="1">
+                        <button type="button" aria-expanded="false">
+                            <span>02 / Données</span>
+                            <strong>Bases de données et API</strong>
+                            <i aria-hidden="true"></i>
+                        </button>
+                        <div class="skill-option__content" hidden>
+                            <p>Structurer les données, écrire des requêtes SQL et exploiter des services externes dans une application.</p>
+                            <ul><li>SQL</li><li>MySQL</li><li>MariaDB</li><li>API REST</li></ul>
+                            <small>JCook · TaskFlow · Flouflix · AP2 Gestion de frais</small>
+                        </div>
+                    </article>
+
+                    <article class="skill-option" data-skill-option="2">
+                        <button type="button" aria-expanded="false">
+                            <span>03 / Logiciel</span>
+                            <strong>Applications de bureau</strong>
+                            <i aria-hidden="true"></i>
+                        </button>
+                        <div class="skill-option__content" hidden>
+                            <p>Développer une application métier avec plusieurs rôles, des écrans de gestion et un suivi des données.</p>
+                            <ul><li>Java</li><li>JavaFX</li><li>Logique métier</li></ul>
+                            <small>AP2 Gestion de frais</small>
+                        </div>
+                    </article>
+
+                    <article class="skill-option" data-skill-option="3">
+                        <button type="button" aria-expanded="false">
+                            <span>04 / Mobile</span>
+                            <strong>Interfaces multiplateformes</strong>
+                            <i aria-hidden="true"></i>
+                        </button>
+                        <div class="skill-option__content" hidden>
+                            <p>Reproduire une interface mobile, organiser ses composants et adapter son affichage aux thèmes clair et sombre.</p>
+                            <ul><li>Flutter</li><li>Dart</li><li>Composants UI</li></ul>
+                            <small>X Flutter</small>
+                        </div>
+                    </article>
                 </div>
-
-                <div class="skills-board__layer">
-                    <p>Logique</p>
-                    <div><span>PHP</span><span>Symfony</span><span>Java</span><span>Flutter</span></div>
-                </div>
-
-                <div class="skills-board__layer">
-                    <p>Données</p>
-                    <div><span>SQL</span><span>MySQL</span><span>MariaDB</span><span>API REST</span></div>
-                </div>
-
-                <p class="skills-board__note">
-                    J’apprends surtout en concevant des projets complets et en résolvant des problèmes concrets.
-                </p>
-            </aside>
-        </div>
-    </section>
-
-    <section class="section skills-domains">
-        <div class="container">
-            <header class="skills-section-heading">
-                <div>
-                    <p class="section-kicker">Savoir-faire</p>
-                    <h2>Ce que je sais construire</h2>
-                </div>
-                <p>
-                    Mes compétences se développent autour de projets réalisés en cours,
-                    en stage et pendant mon temps personnel.
-                </p>
-            </header>
-
-            <div class="skills-domain-grid">
-                <article class="domain-card domain-card--web">
-                    <div class="domain-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM8 21h8M12 17v4M7 9l2 2-2 2M11 13h4"></path></svg>
-                    </div>
-                    <p class="domain-card__label">Web</p>
-                    <h3>Applications et sites web</h3>
-                    <p>Créer des interfaces responsives, connecter une base de données et développer les fonctionnalités côté serveur.</p>
-                    <ul class="domain-card__tags">
-                        <li>Responsive design</li>
-                        <li>CRUD</li>
-                        <li>Authentification</li>
-                        <li>Architecture MVC</li>
-                    </ul>
-                    <p class="domain-card__proof"><span>Mis en pratique avec</span> JCook, TaskFlow, Flouflix et AP3 All4Sport</p>
-                </article>
-
-                <article class="domain-card domain-card--data">
-                    <div class="domain-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"></ellipse><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg>
-                    </div>
-                    <p class="domain-card__label">Données</p>
-                    <h3>Bases de données et API</h3>
-                    <p>Structurer les données, écrire des requêtes SQL et exploiter des services externes dans une application.</p>
-                    <ul class="domain-card__tags">
-                        <li>Modélisation</li>
-                        <li>SQL</li>
-                        <li>MySQL</li>
-                        <li>MariaDB</li>
-                        <li>API REST</li>
-                    </ul>
-                    <p class="domain-card__proof"><span>Mis en pratique avec</span> JCook, TaskFlow, Flouflix, AP2 Gestion de frais et AP3 All4Sport</p>
-                </article>
-
-                <article class="domain-card domain-card--desktop">
-                    <div class="domain-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
-                    </div>
-                    <p class="domain-card__label">Logiciel</p>
-                    <h3>Applications de bureau</h3>
-                    <p>Développer une application métier avec plusieurs rôles, des écrans de gestion et un suivi des données.</p>
-                    <ul class="domain-card__tags">
-                        <li>Java</li>
-                        <li>JavaFX</li>
-                        <li>Logique métier</li>
-                    </ul>
-                    <p class="domain-card__proof"><span>Mis en pratique avec</span> AP2 Gestion de frais</p>
-                </article>
-
-                <article class="domain-card domain-card--mobile">
-                    <div class="domain-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M10 5h4M11 18h2"></path></svg>
-                    </div>
-                    <p class="domain-card__label">Mobile</p>
-                    <h3>Interfaces multiplateformes</h3>
-                    <p>Reproduire une interface mobile, organiser ses composants et adapter son affichage aux thèmes clair et sombre.</p>
-                    <ul class="domain-card__tags">
-                        <li>Flutter</li>
-                        <li>Dart</li>
-                        <li>Composants UI</li>
-                    </ul>
-                    <p class="domain-card__proof"><span>Mis en pratique avec</span> X Flutter</p>
-                </article>
             </div>
         </div>
     </section>
