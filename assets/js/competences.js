@@ -249,3 +249,180 @@ if (explorateurCompetences) {
         });
     });
 }
+
+const vitrineOutils = document.querySelector('[data-tech-showcase]');
+
+if (vitrineOutils) {
+    const groupes = Array.from(vitrineOutils.querySelectorAll('[data-tech-group]'));
+    const liens = Array.from(vitrineOutils.querySelectorAll('[data-tech-link]'));
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Une famille devient « courante » quand son haut passe sous cette ligne (en px depuis le haut de l'écran).
+    const LIGNE_REPERE = 160;
+
+    let verrou = false;
+    let minuterieVerrou = null;
+    let attenteImage = false;
+
+    function marquerFamille(index) {
+        liens.forEach(function (lien, position) {
+            lien.classList.toggle('is-current', position === index);
+
+            if (position === index) {
+                lien.setAttribute('aria-current', 'true');
+            } else {
+                lien.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    function familleVisible() {
+        let index = 0;
+
+        groupes.forEach(function (groupe, position) {
+            if (groupe.getBoundingClientRect().top <= LIGNE_REPERE) {
+                index = position;
+            }
+        });
+
+        return index;
+    }
+
+    function relâcherVerrou() {
+        clearTimeout(minuterieVerrou);
+        minuterieVerrou = setTimeout(function () {
+            verrou = false;
+            marquerFamille(familleVisible());
+        }, 160);
+    }
+
+    function auDefilement() {
+        // Pendant un défilement déclenché par un clic, on ne touche pas à l'index :
+        // sinon il saute d'une famille à l'autre en traversant la page.
+        if (verrou) {
+            relâcherVerrou();
+            return;
+        }
+
+        if (attenteImage) {
+            return;
+        }
+
+        attenteImage = true;
+        window.requestAnimationFrame(function () {
+            attenteImage = false;
+            marquerFamille(familleVisible());
+        });
+    }
+
+    liens.forEach(function (lien, index) {
+        lien.addEventListener('click', function (event) {
+            const cible = groupes[index];
+
+            if (!cible) {
+                return;
+            }
+
+            event.preventDefault();
+            marquerFamille(index);
+            verrou = true;
+            relâcherVerrou();
+
+            cible.scrollIntoView({
+                behavior: reduit.matches ? 'auto' : 'smooth',
+                block: 'start',
+            });
+
+            if (cible.id) {
+                history.replaceState(null, '', '#' + cible.id);
+            }
+        });
+    });
+
+    window.addEventListener('scroll', auDefilement, { passive: true });
+    window.addEventListener('resize', auDefilement);
+    marquerFamille(familleVisible());
+
+    // Apparition : les familles et leurs cartes arrivent une fois en vue.
+    if ('IntersectionObserver' in window && !reduit.matches) {
+        const apparition = new IntersectionObserver(function (entrees, observateur) {
+            entrees.forEach(function (entree) {
+                if (entree.isIntersecting) {
+                    entree.target.classList.add('is-visible');
+                    observateur.unobserve(entree.target);
+                }
+            });
+        }, { threshold: 0.25 });
+
+        vitrineOutils.classList.add('is-armed');
+        groupes.forEach(function (groupe) {
+            apparition.observe(groupe);
+        });
+    }
+
+    /* Carrousel infini : on duplique les cartes jusqu'à remplir la largeur, puis on les fait défiler en boucle. */
+    const carrousels = Array.from(vitrineOutils.querySelectorAll('[data-tech-carousel]'));
+    const VITESSE = 38; // pixels par seconde
+
+    function monterCarrousel(carrousel) {
+        const piste = carrousel.querySelector('.technology-list');
+        const originaux = Array.from(piste.querySelectorAll('.technology-card:not([data-clone])'));
+
+        function construire() {
+            piste.querySelectorAll('[data-clone]').forEach(function (clone) {
+                clone.remove();
+            });
+            carrousel.classList.remove('is-ready');
+
+            if (reduit.matches || originaux.length === 0) {
+                return;
+            }
+
+            carrousel.classList.add('is-ready');
+
+            const decalage = piste.scrollWidth;
+            const largeur = carrousel.clientWidth;
+
+            if (!decalage || !largeur) {
+                return;
+            }
+
+            const pas = originaux[originaux.length - 1].offsetLeft + originaux[originaux.length - 1].offsetWidth
+                - originaux[0].offsetLeft;
+            const gap = parseFloat(getComputedStyle(piste).columnGap) || 0;
+            const longueurSerie = pas + gap;
+            const copies = Math.max(1, Math.ceil(largeur / longueurSerie));
+
+            for (let c = 0; c < copies; c += 1) {
+                originaux.forEach(function (carte) {
+                    const clone = carte.cloneNode(true);
+
+                    clone.setAttribute('data-clone', 'true');
+                    clone.setAttribute('aria-hidden', 'true');
+                    piste.append(clone);
+                });
+            }
+
+            piste.style.setProperty('--shift', longueurSerie + 'px');
+            piste.style.setProperty('--dur', (longueurSerie / VITESSE).toFixed(2) + 's');
+            piste.style.setProperty('--dir', carrousel.dataset.direction === 'reverse' ? 'reverse' : 'normal');
+        }
+
+        construire();
+
+        let minuterie = null;
+        let largeurPrecedente = carrousel.clientWidth;
+
+        window.addEventListener('resize', function () {
+            clearTimeout(minuterie);
+            minuterie = setTimeout(function () {
+                if (carrousel.clientWidth !== largeurPrecedente) {
+                    largeurPrecedente = carrousel.clientWidth;
+                    construire();
+                }
+            }, 200);
+        });
+    }
+
+    carrousels.forEach(monterCarrousel);
+}

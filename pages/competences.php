@@ -7,6 +7,8 @@ $fichierJs = 'competences.js';
 
 $groupesTechnologies = [
     [
+        'id' => 'developpement',
+        'couleur' => 'rouge',
         'titre' => 'Développement',
         'description' => 'Les langages et frameworks avec lesquels je construis mes applications.',
         'technologies' => [
@@ -18,6 +20,8 @@ $groupesTechnologies = [
         ],
     ],
     [
+        'id' => 'donnees',
+        'couleur' => 'bleu',
         'titre' => 'Données et outils',
         'description' => 'Ce que j’utilise pour stocker les données et suivre mon code.',
         'technologies' => [
@@ -27,6 +31,8 @@ $groupesTechnologies = [
         ],
     ],
     [
+        'id' => 'environnements',
+        'couleur' => 'orange',
         'titre' => 'Environnements',
         'description' => 'Les systèmes sur lesquels je travaille et je teste mes projets.',
         'technologies' => [
@@ -61,7 +67,6 @@ require dirname(__DIR__) . '/components/header.php';
             <div class="skill-explorer" data-skill-explorer>
                 <div class="skill-explorer__stage" aria-live="polite">
                     <article class="skill-scene skill-scene--web is-active" data-skill-scene="0">
-                        <span class="skill-scene__number">01</span>
                         <div class="skill-scene__title"><small>Web</small><strong>Construire</strong></div>
                         <svg class="skill-scene__art" viewBox="0 0 520 420" aria-hidden="true">
                             <rect class="scene-fill" x="70" y="70" width="380" height="250" rx="20"/>
@@ -72,7 +77,6 @@ require dirname(__DIR__) . '/components/header.php';
                     </article>
 
                     <article class="skill-scene skill-scene--data" data-skill-scene="1" hidden>
-                        <span class="skill-scene__number">02</span>
                         <div class="skill-scene__title"><small>Données</small><strong>Structurer</strong></div>
                         <svg class="skill-scene__art" viewBox="0 0 520 420" aria-hidden="true">
                             <ellipse class="scene-fill" cx="260" cy="105" rx="150" ry="58"/>
@@ -83,7 +87,6 @@ require dirname(__DIR__) . '/components/header.php';
                     </article>
 
                     <article class="skill-scene skill-scene--desktop" data-skill-scene="2" hidden>
-                        <span class="skill-scene__number">03</span>
                         <div class="skill-scene__title"><small>Logiciel</small><strong>Organiser</strong></div>
                         <svg class="skill-scene__art" viewBox="0 0 520 420" aria-hidden="true">
                             <rect class="scene-fill" x="75" y="62" width="370" height="260" rx="20"/>
@@ -94,7 +97,6 @@ require dirname(__DIR__) . '/components/header.php';
                     </article>
 
                     <article class="skill-scene skill-scene--mobile" data-skill-scene="3" hidden>
-                        <span class="skill-scene__number">04</span>
                         <div class="skill-scene__title"><small>Mobile</small><strong>Adapter</strong></div>
                         <svg class="skill-scene__art" viewBox="0 0 520 420" aria-hidden="true">
                             <rect class="scene-fill" x="155" y="35" width="210" height="350" rx="36"/>
@@ -108,7 +110,7 @@ require dirname(__DIR__) . '/components/header.php';
                 <div class="skill-explorer__options">
                     <article class="skill-option is-active" data-skill-option="0">
                         <button type="button" aria-expanded="true">
-                            <span>01 / Web</span>
+                            <span>Web</span>
                             <strong>Applications et sites web</strong>
                             <i aria-hidden="true"></i>
                         </button>
@@ -121,7 +123,7 @@ require dirname(__DIR__) . '/components/header.php';
 
                     <article class="skill-option" data-skill-option="1">
                         <button type="button" aria-expanded="false">
-                            <span>02 / Données</span>
+                            <span>Données</span>
                             <strong>Bases de données et API</strong>
                             <i aria-hidden="true"></i>
                         </button>
@@ -134,7 +136,7 @@ require dirname(__DIR__) . '/components/header.php';
 
                     <article class="skill-option" data-skill-option="2">
                         <button type="button" aria-expanded="false">
-                            <span>03 / Logiciel</span>
+                            <span>Logiciel</span>
                             <strong>Applications de bureau</strong>
                             <i aria-hidden="true"></i>
                         </button>
@@ -147,7 +149,7 @@ require dirname(__DIR__) . '/components/header.php';
 
                     <article class="skill-option" data-skill-option="3">
                         <button type="button" aria-expanded="false">
-                            <span>04 / Mobile</span>
+                            <span>Mobile</span>
                             <strong>Interfaces multiplateformes</strong>
                             <i aria-hidden="true"></i>
                         </button>
@@ -172,38 +174,59 @@ require dirname(__DIR__) . '/components/header.php';
                 <p>Un environnement varié pour choisir les bons outils selon le besoin du projet.</p>
             </header>
 
-            <div class="technology-showcase">
-                <div class="technology-showcase__intro">
-                    <p class="technology-showcase__eyebrow">Mon environnement</p>
-                    <h3>Une stack qui s’adapte au projet.</h3>
-                    <p>
-                        Je choisis mes outils selon le besoin : une interface web,
-                        une application métier, un projet mobile ou une base de données.
-                    </p>
-                    <span class="technology-showcase__mark" aria-hidden="true">&lt;/&gt;</span>
-                </div>
+            <div class="technology-showcase" data-tech-showcase>
+                <aside class="technology-showcase__intro">
+                    <div class="technology-showcase__sticky">
+                        <p class="technology-showcase__eyebrow">Mon environnement</p>
+                        <h3>Mes outils de travail.</h3>
+                        <p>
+                            Les langages, les bases de données et les systèmes que j’utilise
+                            dans mes projets web, logiciels et mobiles.
+                        </p>
+
+                        <ol class="technology-index">
+                            <?php foreach ($groupesTechnologies as $position => $groupe): ?>
+                                <li>
+                                    <a href="#tech-<?= htmlspecialchars($groupe['id']) ?>" data-tech-link>
+                                        <?= htmlspecialchars($groupe['titre']) ?>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ol>
+                    </div>
+                </aside>
 
                 <div class="technology-groups">
-                    <?php foreach ($groupesTechnologies as $groupe): ?>
-                        <section class="technology-group">
+                    <?php foreach ($groupesTechnologies as $position => $groupe): ?>
+                        <section
+                            class="technology-group technology-group--<?= htmlspecialchars($groupe['couleur']) ?>"
+                            id="tech-<?= htmlspecialchars($groupe['id']) ?>"
+                            data-tech-group
+                        >
                             <div class="technology-group__heading">
                                 <h3><?= htmlspecialchars($groupe['titre']) ?></h3>
                                 <p><?= htmlspecialchars($groupe['description']) ?></p>
                             </div>
 
-                            <div class="technology-list">
-                                <?php foreach ($groupe['technologies'] as $technologie): ?>
-                                    <div class="technology-card">
-                                        <span class="technology-card__icon">
-                                            <img
-                                                src="../assets/icons/technologies/<?= htmlspecialchars($technologie['icone']) ?>"
-                                                alt=""
-                                                loading="lazy"
-                                            >
-                                        </span>
-                                        <strong><?= htmlspecialchars($technologie['nom']) ?></strong>
-                                    </div>
-                                <?php endforeach; ?>
+                            <div
+                                class="technology-carousel"
+                                data-tech-carousel
+                                data-direction="<?= $position % 2 === 0 ? 'normal' : 'reverse' ?>"
+                            >
+                                <ul class="technology-list">
+                                    <?php foreach ($groupe['technologies'] as $rang => $technologie): ?>
+                                        <li class="technology-card" style="--i: <?= $rang ?>">
+                                            <span class="technology-card__icon">
+                                                <img
+                                                    src="../assets/icons/technologies/<?= htmlspecialchars($technologie['icone']) ?>"
+                                                    alt=""
+                                                    loading="lazy"
+                                                >
+                                            </span>
+                                            <strong><?= htmlspecialchars($technologie['nom']) ?></strong>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
                             </div>
                         </section>
                     <?php endforeach; ?>
