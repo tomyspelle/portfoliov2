@@ -23,11 +23,12 @@ $groupesTechnologies = [
         'id' => 'donnees',
         'couleur' => 'bleu',
         'titre' => 'Données et outils',
-        'description' => 'Ce que j’utilise pour stocker les données et suivre mon code.',
+        'description' => 'Ce que j’utilise pour concevoir les interfaces, stocker les données et suivre mon code.',
         'technologies' => [
             ['nom' => 'MySQL', 'icone' => 'mysql.svg'],
             ['nom' => 'MariaDB', 'icone' => 'mariadb.svg'],
             ['nom' => 'Git', 'icone' => 'git.svg'],
+            ['nom' => 'Figma', 'icone' => 'figma.svg'],
         ],
     ],
     [
