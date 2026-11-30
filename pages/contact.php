@@ -96,7 +96,7 @@ require dirname(__DIR__) . '/components/header.php';
                     </li>
 
                     <li class="contact-row" style="--i: 3">
-                        <a class="contact-link contact-link--download" href="../assets/cv-tomy-spelle.pdf" download>
+                        <a class="contact-link" href="../assets/CV Recherche Alternance - Étudiant BTS SIO - SLAM.pdf" target="_blank" rel="noopener noreferrer">
                             <span class="contact-link__icon">
                                 <svg viewBox="0 0 64 64" aria-hidden="true">
                                     <path d="M17 6h21l12 12v38H17z"></path>
@@ -105,10 +105,10 @@ require dirname(__DIR__) . '/components/header.php';
                             </span>
                             <span class="contact-link__text">
                                 <strong>CV</strong>
-                                <span>Télécharger (PDF)</span>
+                                <span>Voir mon CV (PDF)</span>
                             </span>
                             <span class="contact-link__arrow">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6"></path></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
                             </span>
                         </a>
                     </li>

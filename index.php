@@ -33,6 +33,9 @@ require __DIR__ . '/components/header.php';
                     <a href="mailto:tomyspelle10@gmail.com" aria-label="Envoyer un e-mail">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm10 9L2.2 6.5v11h19.6v-11L12 13Zm0-2.4L19 6H5l7 4.6Z"/></svg>
                     </a>
+                    <a href="assets/CV%20Recherche%20Alternance%20-%20Étudiant%20BTS%20SIO%20-%20SLAM.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir mon CV dans un nouvel onglet" title="Voir mon CV">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6V2Zm9 2.4V7h2.6L15 4.4ZM9 11v2h6v-2H9Zm0 4v2h6v-2H9Z"/></svg>
+                    </a>
                 </div>
             </div>
 

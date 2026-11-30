@@ -327,14 +327,9 @@ body {
     transform: scale(1.08);
 }
 
-/* La flèche ↗ se redresse en → ; la flèche de téléchargement rebondit */
+/* La flèche ↗ se redresse en → */
 .contact-row:hover .contact-link__arrow svg {
     transform: rotate(45deg);
-}
-
-.contact-row:hover .contact-link--download .contact-link__arrow svg {
-    transform: none;
-    animation: contact-download 0.9s ease-in-out infinite;
 }
 
 /* Bouton « copier » de la ligne email */
@@ -479,16 +474,6 @@ body {
     }
 }
 
-@keyframes contact-download {
-    0%,
-    100% {
-        transform: translateY(-2px);
-    }
-    50% {
-        transform: translateY(3px);
-    }
-}
-
 @keyframes contact-pop {
     0% {
         transform: translateY(-50%) scale(0.88);
@@ -605,8 +590,7 @@ body {
     .contact-art__line,
     .contact-art__trail,
     .contact-art__ring,
-    .contact-copy.is-copied,
-    .contact-link--download .contact-link__arrow svg {
+    .contact-copy.is-copied {
         animation: none !important;
     }
 
