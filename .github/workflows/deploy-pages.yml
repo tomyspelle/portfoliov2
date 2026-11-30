@@ -1,0 +1,79 @@
+name: Publier le portfolio sur GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer tous les fichiers du site
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+
+      - name: Générer la version HTML statique
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/pages
+          cp -R assets dist/assets
+
+          php index.php | sed 's/\.php/\.html/g' > dist/index.html
+
+          for page in pages/*.php; do
+            filename="$(basename "$page" .php)"
+            php "$page" | sed 's/\.php/\.html/g' > "dist/pages/${filename}.html"
+          done
+
+          touch dist/.nojekyll
+
+      - name: Vérifier les fichiers publiés
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          test -f dist/pages/apropos.html
+          test -f dist/pages/projets.html
+          test -f dist/pages/competences.html
+          test -f dist/pages/veille.html
+          test -f dist/pages/contact.html
+          test -f "dist/assets/CV Recherche Alternance - Étudiant BTS SIO - SLAM.pdf"
+          if grep -R --include='*.html' -nE 'href="[^"]+\.php|src="[^"]+\.php' dist; then
+            echo "Des liens PHP sont encore présents dans la version statique."
+            exit 1
+          fi
+
+      - name: Préparer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Envoyer le site généré
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Mettre le site en ligne
+        id: deployment
+        uses: actions/deploy-pages@v4
