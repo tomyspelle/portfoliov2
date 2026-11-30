@@ -112,7 +112,7 @@ require dirname(__DIR__) . '/components/header.php';
                         <li>Authentification</li>
                         <li>Architecture MVC</li>
                     </ul>
-                    <p class="domain-card__proof"><span>Mis en pratique avec</span> JCook, TaskFlow, Flouflix et All4Sport</p>
+                    <p class="domain-card__proof"><span>Mis en pratique avec</span> JCook, TaskFlow, Flouflix et AP3 All4Sport</p>
                 </article>
 
                 <article class="domain-card domain-card--data">
@@ -129,6 +129,7 @@ require dirname(__DIR__) . '/components/header.php';
                         <li>MariaDB</li>
                         <li>API REST</li>
                     </ul>
+                    <p class="domain-card__proof"><span>Mis en pratique avec</span> JCook, TaskFlow, Flouflix, AP2 Gestion de frais et AP3 All4Sport</p>
                 </article>
 
                 <article class="domain-card domain-card--desktop">
@@ -143,7 +144,7 @@ require dirname(__DIR__) . '/components/header.php';
                         <li>JavaFX</li>
                         <li>Logique métier</li>
                     </ul>
-                    <p class="domain-card__proof"><span>Mis en pratique avec</span> AP2 Vitality</p>
+                    <p class="domain-card__proof"><span>Mis en pratique avec</span> AP2 Gestion de frais</p>
                 </article>
 
                 <article class="domain-card domain-card--mobile">
@@ -216,37 +217,6 @@ require dirname(__DIR__) . '/components/header.php';
 
     <section class="section skills-method">
         <div class="container">
-            <header class="skills-section-heading">
-                <div>
-                    <p class="section-kicker">Ma méthode</p>
-                    <h2>Construire avec une logique claire</h2>
-                </div>
-                <p>Une manière simple d’avancer, de la compréhension du besoin jusqu’à la vérification du résultat.</p>
-            </header>
-
-            <div class="method-grid">
-                <article>
-                    <span aria-hidden="true">?</span>
-                    <h3>Comprendre</h3>
-                    <p>Identifier le besoin, les utilisateurs et les fonctionnalités attendues.</p>
-                </article>
-                <article>
-                    <span aria-hidden="true">◇</span>
-                    <h3>Structurer</h3>
-                    <p>Préparer les données, les écrans et l’organisation générale du projet.</p>
-                </article>
-                <article>
-                    <span aria-hidden="true">&lt;/&gt;</span>
-                    <h3>Développer</h3>
-                    <p>Construire progressivement avec un code lisible et des composants réutilisables.</p>
-                </article>
-                <article>
-                    <span aria-hidden="true">✓</span>
-                    <h3>Vérifier</h3>
-                    <p>Tester les parcours importants, corriger les erreurs et améliorer le rendu.</p>
-                </article>
-            </div>
-
             <div class="skills-cta">
                 <div>
                     <p class="section-kicker">En pratique</p>

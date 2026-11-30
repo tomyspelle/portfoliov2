@@ -140,8 +140,8 @@ $projets = [
         ],
     ],
     [
-        'titre' => 'Gestion de frais',
-        'nom_court' => 'AP2 Vitality',
+        'titre' => 'AP2 Gestion de frais',
+        'nom_court' => 'AP2 Gestion de frais',
         'type' => 'Projet scolaire AP2',
         'description' => 'Une application Java et JavaFX consacrée à la gestion de frais, réalisée dans le cadre de l’AP2.',
         'technologies' => ['Java', 'JavaFX', 'MariaDB'],
@@ -188,8 +188,8 @@ $projets = [
         ],
     ],
     [
-        'titre' => 'All4Sport',
-        'nom_court' => 'All4Sport',
+        'titre' => 'AP3 All4Sport',
+        'nom_court' => 'AP3 All4Sport',
         'type' => 'Projet scolaire AP3',
         'description' => 'Une plateforme e-commerce consacrée aux articles de sport, réalisée en équipe dans le cadre de l’AP3.',
         'technologies' => ['Symfony', 'React', 'MySQL'],
@@ -207,19 +207,19 @@ $projets = [
                 'screens' => [
                     [
                         'src' => 'assets/screens/ap3/accueil.png',
-                        'alt' => 'Page d’accueil de la boutique All4Sport',
+                        'alt' => 'Page d’accueil de la boutique AP3 All4Sport',
                     ],
                     [
                         'src' => 'assets/screens/ap3/accueil2.png',
-                        'alt' => 'Univers et marques proposés sur All4Sport',
+                        'alt' => 'Univers et marques proposés sur AP3 All4Sport',
                     ],
                     [
                         'src' => 'assets/screens/ap3/accueil3.png',
-                        'alt' => 'Produits mis en avant sur la page d’accueil All4Sport',
+                        'alt' => 'Produits mis en avant sur la page d’accueil AP3 All4Sport',
                     ],
                     [
                         'src' => 'assets/screens/ap3/tous-les-sports.png',
-                        'alt' => 'Liste des sports disponibles sur All4Sport',
+                        'alt' => 'Liste des sports disponibles sur AP3 All4Sport',
                     ],
                     [
                         'src' => 'assets/screens/ap3/football.png',
@@ -227,11 +227,11 @@ $projets = [
                     ],
                     [
                         'src' => 'assets/screens/ap3/compte.png',
-                        'alt' => 'Page de connexion et de création de compte All4Sport',
+                        'alt' => 'Page de connexion et de création de compte AP3 All4Sport',
                     ],
                     [
                         'src' => 'assets/screens/ap3/panier.png',
-                        'alt' => 'Panier d’achat de la boutique All4Sport',
+                        'alt' => 'Panier d’achat de la boutique AP3 All4Sport',
                     ],
                 ],
             ],
@@ -240,11 +240,11 @@ $projets = [
                 'screens' => [
                     [
                         'src' => 'assets/screens/ap3/gestion-produits.png',
-                        'alt' => 'Gestion du catalogue de produits All4Sport',
+                        'alt' => 'Gestion du catalogue de produits AP3 All4Sport',
                     ],
                     [
                         'src' => 'assets/screens/ap3/creation-produits.png',
-                        'alt' => 'Formulaire de création d’un produit All4Sport',
+                        'alt' => 'Formulaire de création d’un produit AP3 All4Sport',
                     ],
                 ],
             ],
