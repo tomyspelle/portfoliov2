@@ -235,19 +235,6 @@ require dirname(__DIR__) . '/components/header.php';
             </div>
         </div>
     </section>
-
-    <section class="section skills-method">
-        <div class="container">
-            <div class="skills-cta">
-                <div>
-                    <p class="section-kicker">En pratique</p>
-                    <h2>Découvrir ces compétences dans mes projets.</h2>
-                </div>
-                <a class="button button--primary" href="projets.php">Voir les réalisations</a>
-            </div>
-        </div>
-    </section>
 </main>
-
 </body>
 </html>
