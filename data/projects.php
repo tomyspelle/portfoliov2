@@ -47,7 +47,7 @@ $projets = [
                 'title' => 'Côté visiteur',
                 'screens' => [
                     [
-                        'src' => 'assets/screens/jcook/accueil.png',
+                        'src' => 'assets/screens/jcook/accueil.jpg',
                         'alt' => 'Page d’accueil du site JCook',
                     ],
                     [
@@ -126,15 +126,15 @@ $projets = [
                 'alt' => 'Page d’accueil et recherche de films de Flouflix',
             ],
             [
-                'src' => 'assets/screens/flouflix/film.png',
+                'src' => 'assets/screens/flouflix/film.jpg',
                 'alt' => 'Liste des films dans Flouflix',
             ],
             [
-                'src' => 'assets/screens/flouflix/filmdetail.png',
+                'src' => 'assets/screens/flouflix/filmdetail.jpg',
                 'alt' => 'Page de détails d’un film dans Flouflix',
             ],
             [
-                'src' => 'assets/screens/flouflix/genre.png',
+                'src' => 'assets/screens/flouflix/genre.jpg',
                 'alt' => 'Sélection des films par genre dans Flouflix',
             ],
         ],
@@ -206,23 +206,23 @@ $projets = [
                 'title' => 'Boutique',
                 'screens' => [
                     [
-                        'src' => 'assets/screens/ap3/accueil.png',
+                        'src' => 'assets/screens/ap3/accueil.jpg',
                         'alt' => 'Page d’accueil de la boutique AP3 All4Sport',
                     ],
                     [
-                        'src' => 'assets/screens/ap3/accueil2.png',
+                        'src' => 'assets/screens/ap3/accueil2.jpg',
                         'alt' => 'Univers et marques proposés sur AP3 All4Sport',
                     ],
                     [
-                        'src' => 'assets/screens/ap3/accueil3.png',
+                        'src' => 'assets/screens/ap3/accueil3.jpg',
                         'alt' => 'Produits mis en avant sur la page d’accueil AP3 All4Sport',
                     ],
                     [
-                        'src' => 'assets/screens/ap3/tous-les-sports.png',
+                        'src' => 'assets/screens/ap3/tous-les-sports.jpg',
                         'alt' => 'Liste des sports disponibles sur AP3 All4Sport',
                     ],
                     [
-                        'src' => 'assets/screens/ap3/football.png',
+                        'src' => 'assets/screens/ap3/football.jpg',
                         'alt' => 'Catalogue de produits de football avec filtres',
                     ],
                     [

@@ -9,11 +9,25 @@ function initialiserContact() {
 
     /* Halo qui suit le curseur sur chaque ligne. */
     page.querySelectorAll('.contact-link').forEach(function (lien) {
-        lien.addEventListener('pointermove', function (event) {
-            const zone = lien.getBoundingClientRect();
+        let frame = null;
+        let positionX = 0;
+        let positionY = 0;
 
-            lien.style.setProperty('--mx', (event.clientX - zone.left) + 'px');
-            lien.style.setProperty('--my', (event.clientY - zone.top) + 'px');
+        lien.addEventListener('pointermove', function (event) {
+            positionX = event.clientX;
+            positionY = event.clientY;
+
+            if (frame !== null) {
+                return;
+            }
+
+            frame = window.requestAnimationFrame(function () {
+                const zone = lien.getBoundingClientRect();
+
+                lien.style.setProperty('--mx', (positionX - zone.left) + 'px');
+                lien.style.setProperty('--my', (positionY - zone.top) + 'px');
+                frame = null;
+            });
         });
     });
 
@@ -21,20 +35,39 @@ function initialiserContact() {
     const panneau = page.querySelector('[data-contact-intro]');
 
     if (panneau && !mouvementReduit.matches) {
+        let frameProfondeur = null;
+        let positionX = 0;
+        let positionY = 0;
+
         panneau.addEventListener('pointermove', function (event) {
             if (event.pointerType === 'touch') {
                 return;
             }
 
-            const zone = panneau.getBoundingClientRect();
-            const x = (event.clientX - zone.left) / zone.width - 0.5;
-            const y = (event.clientY - zone.top) / zone.height - 0.5;
+            positionX = event.clientX;
+            positionY = event.clientY;
 
-            panneau.style.setProperty('--px', (x * 2).toFixed(3));
-            panneau.style.setProperty('--py', (y * 2).toFixed(3));
+            if (frameProfondeur !== null) {
+                return;
+            }
+
+            frameProfondeur = window.requestAnimationFrame(function () {
+                const zone = panneau.getBoundingClientRect();
+                const x = (positionX - zone.left) / zone.width - 0.5;
+                const y = (positionY - zone.top) / zone.height - 0.5;
+
+                panneau.style.setProperty('--px', (x * 2).toFixed(3));
+                panneau.style.setProperty('--py', (y * 2).toFixed(3));
+                frameProfondeur = null;
+            });
         });
 
         panneau.addEventListener('pointerleave', function () {
+            if (frameProfondeur !== null) {
+                window.cancelAnimationFrame(frameProfondeur);
+                frameProfondeur = null;
+            }
+
             panneau.style.setProperty('--px', '0');
             panneau.style.setProperty('--py', '0');
         });

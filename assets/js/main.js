@@ -17,3 +17,28 @@ if (boutonMenu && menu) {
         });
     });
 }
+
+// Précharge discrètement les pages du menu lorsque le navigateur est au repos.
+// La navigation multipage reste ainsi instantanée sans ralentir le premier affichage.
+if (!navigator.connection?.saveData) {
+    const prechargerNavigation = function () {
+        document.querySelectorAll('.main-nav a').forEach(function (lien) {
+            if (lien.href === window.location.href) {
+                return;
+            }
+
+            const prefetch = document.createElement('link');
+
+            prefetch.rel = 'prefetch';
+            prefetch.href = lien.href;
+            prefetch.as = 'document';
+            document.head.append(prefetch);
+        });
+    };
+
+    if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(prechargerNavigation, { timeout: 1800 });
+    } else {
+        window.setTimeout(prechargerNavigation, 900);
+    }
+}

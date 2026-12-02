@@ -77,6 +77,8 @@ if ($coverScreen === null) {
                 src="<?= echapperProjet(($cheminRacine ?? '') . $coverScreen['src']) ?>"
                 alt=""
                 loading="<?= $position === 0 ? 'eager' : 'lazy' ?>"
+                decoding="async"
+                fetchpriority="<?= $position === 0 ? 'high' : 'low' ?>"
             >
         <?php endif; ?>
 
@@ -95,6 +97,8 @@ if ($coverScreen === null) {
                     src="<?= echapperProjet(($cheminRacine ?? '') . $image) ?>"
                     alt="Logo du projet <?= echapperProjet($projet['nom_court']) ?>"
                     loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
                 >
             </div>
         <?php else: ?>
@@ -111,6 +115,8 @@ if ($coverScreen === null) {
                         src="<?= echapperProjet(($cheminRacine ?? '') . $image) ?>"
                         alt="Capture d’écran du projet <?= echapperProjet($projet['titre']) ?>"
                         loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
                     >
                 <?php else: ?>
                     <div class="project-window__body" aria-hidden="true">
@@ -187,6 +193,8 @@ if ($coverScreen === null) {
                                     src="<?= echapperProjet($screenPath) ?>"
                                     alt="<?= echapperProjet($screen['alt']) ?>"
                                     loading="lazy"
+                                    decoding="async"
+                                    fetchpriority="low"
                                 >
                             </button>
                         </figure>
@@ -238,6 +246,8 @@ if ($coverScreen === null) {
                                                     src="<?= echapperProjet($screenPath) ?>"
                                                     alt="<?= echapperProjet($screen['alt']) ?>"
                                                     loading="lazy"
+                                                    decoding="async"
+                                                    fetchpriority="low"
                                                 >
                                             </button>
                                         <?php endif; ?>

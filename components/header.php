@@ -13,6 +13,7 @@ $fichierJs = $fichierJs ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio de Tomy, étudiant en BTS SIO SLAM et développeur web.">
     <title><?= htmlspecialchars($titrePage) ?> · Tomy</title>
+    <link rel="preload" href="<?= $cheminRacine ?>assets/images/logoTS-header.jpg" as="image" fetchpriority="high">
     <link rel="stylesheet" href="<?= $cheminRacine ?>assets/css/global.css">
     <?php if ($fichierCss !== ''): ?>
         <link rel="stylesheet" href="<?= $cheminRacine ?>assets/css/<?= htmlspecialchars($fichierCss) ?>">
@@ -26,7 +27,10 @@ $fichierJs = $fichierJs ?? '';
 <a class="skip-link" href="#main-content">Aller au contenu</a>
 <header class="site-header">
     <div class="container header__inner">
-        <a class="logo" href="<?= $cheminRacine ?>index.php" aria-label="Retour à l'accueil">Tom<span>y</span></a>
+        <a class="logo" href="<?= $cheminRacine ?>index.php" aria-label="Retour à l'accueil">
+            <img src="<?= $cheminRacine ?>assets/images/logoTS-header.jpg" alt="" width="240" height="184" decoding="sync" fetchpriority="high">
+            <span class="logo__name">Tom<span>y</span></span>
+        </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
             <span></span><span></span><span></span><span class="sr-only">Ouvrir le menu</span>
         </button>

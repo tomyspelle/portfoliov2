@@ -807,7 +807,6 @@ main {
 
 .project-modal::backdrop {
     background: rgba(8, 14, 23, 0.7);
-    backdrop-filter: blur(4px);
 }
 
 .project-modal__content {
@@ -1319,8 +1318,8 @@ main {
     object-fit: cover;
     object-position: top center;
     opacity: 0.18;
-    filter: saturate(0.7);
-    transition: opacity 0.45s ease, filter 0.45s ease, transform 0.65s ease;
+    transition: opacity 0.45s ease, transform 0.65s ease;
+    backface-visibility: hidden;
 }
 
 .project-card__shade {
@@ -1331,8 +1330,7 @@ main {
 
 .project-card.is-active .project-card__cover {
     opacity: 1;
-    filter: none;
-    transform: scale(1.01);
+    transform: translateZ(0) scale(1.01);
 }
 
 .project-card.is-active .project-card__shade {
@@ -1410,7 +1408,6 @@ main {
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 7px;
     text-align: center;
-    backdrop-filter: blur(6px);
     transition: opacity 0.25s ease;
 }
 
@@ -1483,7 +1480,6 @@ main {
     color: #ffffff;
     background: rgba(10, 18, 31, 0.7);
     border-color: rgba(255, 255, 255, 0.28);
-    backdrop-filter: blur(7px);
 }
 
 .projects-carousel .project-card__details {

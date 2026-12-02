@@ -12,6 +12,10 @@
     --largeur-page: 1180px;
 }
 
+@view-transition {
+    navigation: auto;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -85,10 +89,9 @@ svg {
     z-index: 100;
     width: 100%;
     height: 76px;
-    background: rgba(255, 255, 255, 0.94);
+    background: var(--blanc);
     border-top: 1px solid var(--noir);
     border-bottom: 1px solid #edf0f3;
-    backdrop-filter: blur(14px);
 }
 
 .header__inner {
@@ -99,12 +102,27 @@ svg {
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    view-transition-name: site-brand;
+}
+
+.logo img {
+    display: block;
+    width: auto;
+    height: 58px;
+    border-radius: 7px;
+}
+
+.logo__name {
     font-size: 1.45rem;
     font-weight: 850;
     letter-spacing: -0.04em;
 }
 
-.logo span {
+.logo__name span {
     color: var(--rouge);
 }
 
@@ -158,6 +176,14 @@ svg {
 
 .section {
     padding: 100px 0;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+}
+
+::view-transition-old(site-brand),
+::view-transition-new(site-brand) {
+    animation-duration: 180ms;
+    animation-timing-function: ease-out;
 }
 
 .section--soft {
@@ -288,6 +314,10 @@ svg {
         display: block;
     }
 
+    .logo img {
+        height: 50px;
+    }
+
     .main-nav {
         position: absolute;
         top: 66px;
@@ -340,5 +370,10 @@ svg {
 
     * {
         scroll-behavior: auto !important;
+    }
+
+    ::view-transition-old(site-brand),
+    ::view-transition-new(site-brand) {
+        animation-duration: 0.01ms;
     }
 }
