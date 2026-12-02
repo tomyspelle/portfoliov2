@@ -184,16 +184,6 @@ require dirname(__DIR__) . '/components/header.php';
                             Les langages, les bases de données et les systèmes que j’utilise
                             dans mes projets web, logiciels et mobiles.
                         </p>
-
-                        <ol class="technology-index">
-                            <?php foreach ($groupesTechnologies as $position => $groupe): ?>
-                                <li>
-                                    <a href="#tech-<?= htmlspecialchars($groupe['id']) ?>" data-tech-link>
-                                        <?= htmlspecialchars($groupe['titre']) ?>
-                                    </a>
-                                </li>
-                            <?php endforeach; ?>
-                        </ol>
                     </div>
                 </aside>
 

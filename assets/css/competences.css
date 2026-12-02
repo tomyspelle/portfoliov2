@@ -98,6 +98,7 @@
 .skill-explorer__stage {
     position: relative;
     isolation: isolate;
+    container-type: inline-size;
     min-width: 0;
     min-height: 470px;
     overflow: hidden;
@@ -177,8 +178,10 @@
     margin: -0.12em 0 -0.18em;
     padding: 0.12em 0.08em 0.18em 0;
     overflow: hidden;
-    font-size: clamp(2.8rem, 4.3vw, 4.7rem);
+    font-size: clamp(2.5rem, 4.3vw, 4.7rem);
+    font-size: clamp(2.5rem, 12.5cqw, 4.7rem);
     letter-spacing: -0.075em;
+    white-space: nowrap;
 }
 
 .skill-scene__letter {
@@ -551,7 +554,7 @@
     color: #b4bfcd;
 }
 
-/* Mon environnement : index à gauche, trois familles numérotées à droite */
+/* Mon environnement : présentation à gauche, familles d'outils à droite */
 
 .technology-showcase {
     display: grid;
@@ -565,13 +568,46 @@
 
 .technology-showcase__intro {
     position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
     color: #ffffff;
     background: #ef3038;
 }
 
+.technology-showcase__intro::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -145px;
+    bottom: 42px;
+    width: 290px;
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 54px rgba(255, 255, 255, 0.055),
+        0 0 0 108px rgba(255, 255, 255, 0.035);
+}
+
+.technology-showcase__intro::after {
+    content: "</>";
+    position: absolute;
+    z-index: -1;
+    bottom: 42px;
+    left: 34px;
+    color: rgba(255, 255, 255, 0.12);
+    font-size: clamp(3.8rem, 6vw, 5.8rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.12em;
+}
+
 .technology-showcase__sticky {
-    position: sticky;
-    top: 96px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
     padding: 44px 36px;
 }
 
@@ -595,55 +631,6 @@
     margin: 24px 0 0;
     color: rgba(255, 255, 255, 0.9);
     font-size: 0.95rem;
-}
-
-.technology-index {
-    margin: 36px 0 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.4);
-}
-
-.technology-index li {
-    position: relative;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-}
-
-.technology-index a {
-    display: block;
-    padding: 14px 0;
-    white-space: nowrap;
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 0.92rem;
-    font-weight: 750;
-    text-decoration: none;
-    transition: color 0.25s ease, padding-left 0.35s cubic-bezier(0.2, 0.75, 0.2, 1);
-}
-
-.technology-index a::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    bottom: -1px;
-    left: 0;
-    width: 3px;
-    background: #ffffff;
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1);
-}
-
-.technology-index a:hover,
-.technology-index a.is-current {
-    color: #ffffff;
-}
-
-.technology-index a.is-current {
-    padding-left: 14px;
-}
-
-.technology-index a.is-current::before {
-    transform: scaleY(1);
 }
 
 .technology-groups {
@@ -815,8 +802,19 @@
     }
 
     .technology-showcase__sticky {
-        position: static;
         padding: 36px 30px;
+    }
+
+    .technology-showcase__intro::before {
+        right: -90px;
+        bottom: -125px;
+        width: 260px;
+    }
+
+    .technology-showcase__intro::after {
+        right: 42px;
+        bottom: 28px;
+        left: auto;
     }
 
     .technology-showcase__intro h3 {
@@ -835,6 +833,12 @@
 
     .technology-showcase__sticky {
         padding: 32px 24px;
+    }
+
+    .technology-showcase__intro::after {
+        right: 24px;
+        bottom: 24px;
+        font-size: 3.4rem;
     }
 
     .technology-groups {
@@ -877,9 +881,7 @@
     .technology-group__heading,
     .technology-card,
     .technology-card::before,
-    .technology-card__icon,
-    .technology-index a,
-    .technology-index a::before {
+    .technology-card__icon {
         animation: none !important;
         transition: none !important;
     }
@@ -931,7 +933,8 @@
     }
 
     .skill-scene__title strong {
-        font-size: clamp(3rem, 16vw, 4.7rem);
+        font-size: clamp(2.5rem, 13vw, 4.7rem);
+        font-size: clamp(2.5rem, 12.5cqw, 4.7rem);
     }
 
     .skill-scene__art {
