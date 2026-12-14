@@ -131,6 +131,11 @@ require dirname(__DIR__) . '/components/header.php';
                         </div>
 
                         <div>
+                            <span><img src="../assets/icons/technologies/dart.svg" alt=""></span>
+                            <small>Dart</small>
+                        </div>
+
+                        <div>
                             <span><img src="../assets/icons/technologies/git.svg" alt=""></span>
                             <small>Git</small>
                         </div>

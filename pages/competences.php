@@ -17,6 +17,7 @@ $groupesTechnologies = [
             ['nom' => 'JavaScript', 'icone' => 'javascript.svg'],
             ['nom' => 'Java', 'icone' => 'java.svg'],
             ['nom' => 'Flutter', 'icone' => 'flutter.svg'],
+            ['nom' => 'Dart', 'icone' => 'dart.svg'],
         ],
     ],
     [
